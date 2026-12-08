@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Estudiantil - EEPA UCV</title>
+    <style>
+        :root {
+            --azul: #0f294a;
+            --dorado: #d97706;
+            --fondo: #f1f5f9;
+            --pol: #b91c1c;
+            --apu: #047857;
+            --rin: #1d4ed8;
+        }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--fondo); margin: 0; color: #1e293b; }
+        header { background: var(--azul); color: white; padding: 25px 20px; text-align: center; border-bottom: 5px solid var(--dorado); }
+        header h1 { margin: 0; font-size: 1.7rem; }
+        header p { margin: 6px 0 0; opacity: 0.9; font-size: 0.95rem; }
+        .controles { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: flex; flex-wrap: wrap; gap: 10px; }
+        #buscador { flex: 1; min-width: 240px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem; }
+        .filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+        .filtros button { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-weight: bold; background: white; transition: 0.2s; }
+        .filtros button.activo { background: var(--azul); color: white; border-color: var(--azul); }
+        .contenedor { max-width: 1100px; margin: 0 auto 40px; padding: 0 15px; }
+        .semestre { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+        .semestre h2 { margin-top: 0; color: var(--azul); border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-size: 1.2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+        .materia { display: block; text-decoration: none; color: inherit; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 5px solid var(--azul); padding: 12px; border-radius: 6px; transition: 0.2s; }
+        .materia:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); background: #eff6ff; }
+        .codigo { font-size: 0.8rem; font-weight: bold; color: #64748b; }
+        .nombre { font-weight: bold; margin: 4px 0; font-size: 0.98rem; }
+        .meta { font-size: 0.8rem; color: #475569; }
+        .tag { display: inline-block; padding: 2px 6px; border-radius: 4px; color: white; font-size: 0.72rem; font-weight: bold; margin-left: 4px; }
+        .POL { background: var(--pol); }
+        .APU { background: var(--apu); }
+        .RIN { background: var(--rin); }
+        .borde-POL { border-left-color: var(--pol); }
+        .borde-APU { border-left-color: var(--apu); }
+        .borde-RIN { border-left-color: var(--rin); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Escuela de Estudios Políticos y Administrativos (UCV)</h1>
+    <p>Pensum Oficial • Materiales (PDF, PPT, DOC) y Evaluaciones por Cadena de Prelación</p>
+</header>
+
+<div class="controles">
+    <input type="text" id="buscador" placeholder="🔍 Buscar por materia o código (ej. 0529, Economía, Teoría)..." onkeyup="filtrar()">
+    <div class="filtros">
+        <button class="activo" onclick="filtrarMencion('TODAS', this)">Todas</button>
+        <button onclick="filtrarMencion('POL', this)">Politología (POL)</button>
+        <button onclick="filtrarMencion('APU', this)">Adm. Pública (APU)</button>
+        <button onclick="filtrarMencion('RIN', this)">Rel. Internacionales (RIN)</button>
+    </div>
+</div>
+
+<div class="contenedor">
+
+    <!-- 1ER SEMESTRE -->
+    <div class="semestre">
+        <h2>1er Semestre • Ciclo Básico (17 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/0529.html" class="materia"><div class="codigo">Cód. 0529 • 3 U.C.</div><div class="nombre">Introducción a la Economía</div><div class="meta">Abre: Economía I (2647)</div></a>
+            <a href="materias/0535.html" class="materia"><div class="codigo">Cód. 0535 • 4 U.C.</div><div class="nombre">Introducción al Derecho</div><div class="meta">Abre: Intro. Estudio del Estado (1552)</div></a>
+            <a href="materias/1547.html" class="materia"><div class="codigo">Cód. 1547 • 3 U.C.</div><div class="nombre">Técnicas de Estudio I</div><div class="meta">Abre: Técnicas de Estudio II (1553)</div></a>
+            <a href="materias/1548.html" class="materia"><div class="codigo">Cód. 1548 • 3 U.C.</div><div class="nombre">Introducción a las Ciencias Sociales</div><div class="meta">Abre: 0528, 0534, 2648</div></a>
+            <a href="materias/1549.html" class="materia"><div class="codigo">Cód. 1549 • 4 U.C.</div><div class="nombre">Introducción a las Estructuras Históricas I</div><div class="meta">Abre: 1554, 1557</div></a>
+        </div>
+    </div>
+
+    <!-- 2DO SEMESTRE -->
+    <div class="semestre">
+        <h2>2do Semestre • Ciclo Básico (20 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/2647.html" class="materia"><div class="codigo">Cód. 2647 • 3 U.C.</div><div class="nombre">Economía I</div><div class="meta">Prelación: 0529 | Abre: 1558</div></a>
+            <a href="materias/0534.html" class="materia"><div class="codigo">Cód. 0534 • 3 U.C.</div><div class="nombre">Introducción a la Política</div><div class="meta">Prelación: 1548 | Abre: 2644, 0555, 2973</div></a>
+            <a href="materias/1552.html" class="materia"><div class="codigo">Cód. 1552 • 4 U.C.</div><div class="nombre">Introducción al Estudio del Estado</div><div class="meta">Prelación: 0535 | Abre: 1557, 0552</div></a>
+            <a href="materias/0528.html" class="materia"><div class="codigo">Cód. 0528 • 3 U.C.</div><div class="nombre">Intro. a la Teoría Gral. de la Organización</div><div class="meta">Prelación: 1548 | Abre: 2645</div></a>
+            <a href="materias/1553.html" class="materia"><div class="codigo">Cód. 1553 • 3 U.C.</div><div class="nombre">Técnicas de Estudio II</div><div class="meta">Prelación: 1547 | Abre: 1546</div></a>
+            <a href="materias/1554.html" class="materia"><div class="codigo">Cód. 1554 • 4 U.C.</div><div class="nombre">Introducción a las Estructuras Históricas II</div><div class="meta">Prelación: 1549 | Abre: 2646, 0554, 1568</div></a>
+        </div>
+    </div>
+
+    <!-- 3ER SEMESTRE -->
+    <div class="semestre">
+        <h2>3er Semestre • Ciclo Básico (20 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/1546.html" class="materia"><div class="codigo">Cód. 1546 • 3 U.C.</div><div class="nombre">Estadística</div><div class="meta">Prelación: 1553 | Abre: 0555</div></a>
+            <a href="materias/1557.html" class="materia"><div class="codigo">Cód. 1557 • 5 U.C.</div><div class="nombre">Historia de las Formas Políticas Modernas</div><div class="meta">Prelación: 1549-1552 | Abre: 1563, 0551</div></a>
+            <a href="materias/2644.html" class="materia"><div class="codigo">Cód. 2644 • 6 U.C.</div><div class="nombre">Teoría Política I</div><div class="meta">Prelación: 0534 | Abre: 2646, 0551</div></a>
+            <a href="materias/2645.html" class="materia"><div class="codigo">Cód. 2645 • 3 U.C.</div><div class="nombre">Teoría General de la Organización I</div><div class="meta">Prelación: 0528 | Abre: 2642</div></a>
+            <a href="materias/2648.html" class="materia"><div class="codigo">Cód. 2648 • 3 U.C.</div><div class="nombre">Sociología I</div><div class="meta">Prelación: 1548 | Abre: 0555, 1565</div></a>
+        </div>
+    </div>
+
+    <!-- 4TO SEMESTRE -->
+    <div class="semestre">
+        <h2>4to Semestre • Ciclo Básico (18 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/1558.html" class="materia"><div class="codigo">Cód. 1558 • 3 U.C.</div><div class="nombre">Economía II</div><div class="meta">Prelación: 2647 | Abre: 2578, 0574, 2980, 2583, 0598</div></a>
+            <a href="materias/2646.html" class="materia"><div class="codigo">Cód. 2646 • 4 U.C.</div><div class="nombre">Teoría Política II</div><div class="meta">Prelación: 1554-2644 | Abre: 2626</div></a>
+            <a href="materias/1563.html" class="materia"><div class="codigo">Cód. 1563 • 5 U.C.</div><div class="nombre">Historia de las Ideas Políticas Modernas</div><div class="meta">Prelación: 1557 | Abre: 0554, 2973</div></a>
+            <a href="materias/2642.html" class="materia"><div class="codigo">Cód. 2642 • 3 U.C.</div><div class="nombre">Teoría General de la Organización II</div><div class="meta">Prelación: 2645</div></a>
+            <a href="materias/0555.html" class="materia"><div class="codigo">Cód. 0555 • 3 U.C.</div><div class="nombre">Metodología de la Investigación Empírica</div><div class="meta">Prelación: 2648-0534-1546 | Abre: 2629</div></a>
+        </div>
+    </div>
+
+    <!-- 5TO SEMESTRE -->
+    <div class="semestre">
+        <h2>5to Semestre • Ciclo Básico (20 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/2626.html" class="materia"><div class="codigo">Cód. 2626 • 4 U.C.</div><div class="nombre">Teoría Política III</div><div class="meta">Prelación: 2646 | Abre: 1568</div></a>
+            <a href="materias/0551.html" class="materia"><div class="codigo">Cód. 0551 • 3 U.C.</div><div class="nombre">Estructuras Político-Constitucionales Comp.</div><div class="meta">Prelación: 1557-2644 | Abre: 1568, 2576</div></a>
+            <a href="materias/1565.html" class="materia"><div class="codigo">Cód. 1565 • 3 U.C.</div><div class="nombre">Sociología II</div><div class="meta">Prelación: 2648 | Abre: 1567</div></a>
+            <a href="materias/2629.html" class="materia"><div class="codigo">Cód. 2629 • 3 U.C.</div><div class="nombre">Estadística Superior</div><div class="meta">Prelación: 0555 | Abre: 2581</div></a>
+            <a href="materias/2973.html" class="materia"><div class="codigo">Cód. 2973 • 4 U.C.</div><div class="nombre">Estructuras Internacionales I</div><div class="meta">Prelación: 0534-1563 | Abre: 2974</div></a>
+        </div>
+    </div>
+    <!-- 6TO SEMESTRE -->
+    <div class="semestre">
+        <h2>6to Semestre • Cierre Ciclo Básico (19 U.C.)</h2>
+        <div class="grid">
+            <a href="materias/1568.html" class="materia"><div class="codigo">Cód. 1568 • 3 U.C.</div><div class="nombre">Sistema Político Venezolano</div><div class="meta">Prelación: 1554-0551-2626 | Abre: 0579, 2978</div></a>
+            <a href="materias/0552.html" class="materia"><div class="codigo">Cód. 0552 • 3 U.C.</div><div class="nombre">Fundamentos de la Administración Pública</div><div class="meta">Prelación: 1552 | Abre: 0573</div></a>
+            <a href="materias/0554.html" class="materia"><div class="codigo">Cód. 0554 • 3 U.C.</div><div class="nombre">Hist. Ideas y Mov. Sociales Contemporáneos</div><div class="meta">Prelación: 1563-1554 | Abre: 2579</div></a>
+            <a href="materias/2581.html" class="materia"><div class="codigo">Cód. 2581 • 3 U.C.</div><div class="nombre">Matemática Aplicada a la Ciencia Política</div><div class="meta">Prelación: 2629</div></a>
+            <a href="materias/2974.html" class="materia"><div class="codigo">Cód. 2974 • 4 U.C.</div><div class="nombre">Estructuras Internacionales II</div><div class="meta">Prelación: 2973 | Abre: 0587, 0588, 2975, 2980</div></a>
+        </div>
+    </div>
+
+    <!-- 7MO SEMESTRE -->
+    <div class="semestre">
+        <h2>7mo Semestre • Inicio de Menciones</h2>
+        <div class="grid">
+            <a href="materias/2576.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 2576 • 6 U.C. <span class="tag POL">POL</span></div><div class="nombre">Estructuras Político-Const. de América Latina</div><div class="meta">Prelación: 0551 | Abre: 2635</div></a>
+            <a href="materias/2578.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 2578 • 3 U.C. <span class="tag POL">POL</span></div><div class="nombre">Sistemas Económicos Comparados</div><div class="meta">Prelación: 1558</div></a>
+            <a href="materias/2579.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 2579 • 3 U.C. <span class="tag POL">POL</span></div><div class="nombre">Filosofía Política</div><div class="meta">Prelación: 0554 | Abre: 2627</div></a>
+            <a href="materias/0573.html" class="materia borde-APU" data-mencion="APU"><div class="codigo">Cód. 0573 • 6 U.C. <span class="tag APU">APU</span></div><div class="nombre">Derecho Administrativo</div><div class="meta">Prelación: 0552 | Abre: 0608, 2634</div></a>
+            <a href="materias/0574.html" class="materia borde-APU" data-mencion="APU"><div class="codigo">Cód. 0574 • 3 U.C. <span class="tag APU">APU</span></div><div class="nombre">Finanzas Públicas I</div><div class="meta">Prelación: 1558 | Abre: 2631</div></a>
+            <a href="materias/0587.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 0587 • 4 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Derecho Internacional Público I</div><div class="meta">Prelación: 2974 | Abre: 0597</div></a>
+            <a href="materias/0588.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 0588 • 4 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Teoría de las Relaciones Internacionales</div><div class="meta">Prelación: 2974</div></a>
+            <a href="materias/2975.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2975 • 4 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Historia de las Relaciones Internacionales I</div><div class="meta">Prelación: 2974 | Abre: 2976</div></a>
+        </div>
+    </div>
+
+    <!-- 8VO SEMESTRE -->
+    <div class="semestre">
+        <h2>8vo Semestre • Menciones</h2>
+        <div class="grid">
+            <a href="materias/2627.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 2627 • 3 U.C. <span class="tag POL">POL</span></div><div class="nombre">Lectura de un Clásico Político</div><div class="meta">Prelación: 2579</div></a>
+            <a href="materias/2631.html" class="materia borde-APU" data-mencion="APU"><div class="codigo">Cód. 2631 • 6 U.C. <span class="tag APU">APU</span></div><div class="nombre">Finanzas Públicas II</div><div class="meta">Prelación: 0574</div></a>
+            <a href="materias/0597.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 0597 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Derecho Internacional Público II</div><div class="meta">Prelación: 0587 | Abre: 2982</div></a>
+            <a href="materias/2976.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2976 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Historia de las Relaciones Internacionales II</div><div class="meta">Prelación: 2975 | Abre: 2977</div></a>
+            <a href="materias/2978.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2978 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Historia Diplomática de Venezuela I</div><div class="meta">Prelación: 1568 | Abre: 2979</div></a>
+        </div>
+    </div>
+
+    <!-- 9NO SEMESTRE -->
+    <div class="semestre">
+        <h2>9no Semestre • Menciones</h2>
+        <div class="grid">
+            <a href="materias/0579.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 0579 • 6 U.C. <span class="tag POL">POL</span></div><div class="nombre">Derecho Constitucional Venezolano</div><div class="meta">Prelación: 1568</div></a>
+            <a href="materias/2635.html" class="materia borde-POL" data-mencion="POL"><div class="codigo">Cód. 2635 • 3 U.C. <span class="tag POL">POL</span></div><div class="nombre">Teoría del Estado</div><div class="meta">Prelación: 2576</div></a>
+            <a href="materias/0608.html" class="materia borde-APU" data-mencion="APU"><div class="codigo">Cód. 0608 • 5 U.C. <span class="tag APU">APU</span></div><div class="nombre">Organización Administrativa Venezolana</div><div class="meta">Prelación: 0573</div></a>
+            <a href="materias/2634.html" class="materia borde-APU" data-mencion="APU"><div class="codigo">Cód. 2634 • 4 U.C. <span class="tag APU">APU</span></div><div class="nombre">Procedimientos Administrativos</div><div class="meta">Prelación: 0573</div></a>
+            <a href="materias/2977.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2977 • 5 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Historia de las Relaciones Internacionales III</div><div class="meta">Prelación: 2976</div></a>
+            <a href="materias/2980.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2980 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Relaciones Económicas Internacionales I</div><div class="meta">Prelación: 1558-2974 | Abre: 2981</div></a>
+            <a href="materias/2982.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2982 • 4 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Organizaciones Internacionales</div><div class="meta">Prelación: 0597</div></a>
+        </div>
+    </div>
+
+    <!-- 10MO SEMESTRE -->
+    <div class="semestre">
+        <h2>10mo Semestre • Cierre de Carrera</h2>
+        <div class="grid">
+            <a href="materias/1567.html" class="materia" data-mencion="POL APU RIN"><div class="codigo">Cód. 1567 • 3 U.C. <span class="tag POL">POL</span><span class="tag APU">APU</span><span class="tag RIN">RIN</span></div><div class="nombre">Psicología Social</div><div class="meta">Prelación: 1565 (Común a las 3 menciones)</div></a>
+            <a href="materias/2583.html" class="materia borde-POL" data-mencion="POL APU"><div class="codigo">Cód. 2583 • 3 U.C. <span class="tag POL">POL</span><span class="tag APU">APU</span></div><div class="nombre">Economía III</div><div class="meta">Prelación: 1558</div></a>
+            <a href="materias/0598.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 0598 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Geografía Político-Económica</div><div class="meta">Prelación: 1558</div></a>
+            <a href="materias/2979.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2979 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Historia Diplomática de Venezuela II</div><div class="meta">Prelación: 2978</div></a>
+            <a href="materias/2981.html" class="materia borde-RIN" data-mencion="RIN"><div class="codigo">Cód. 2981 • 3 U.C. <span class="tag RIN">RIN</span></div><div class="nombre">Relaciones Económicas Internacionales II</div><div class="meta">Prelación: 2980</div></a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function filtrar() {
+        let texto = document.getElementById('buscador').value.toLowerCase();
+        document.querySelectorAll('.materia').forEach(m => {
+            m.style.display = m.innerText.toLowerCase().includes(texto) ? 'block' : 'none';
+        });
+    }
+
+    function filtrarMencion(mencion, btn) {
+        document.querySelectorAll('.filtros button').forEach(b => b.classList.remove('activo'));
+        btn.classList.add('activo');
+        document.querySelectorAll('.materia').forEach(m => {
+            let mencionesMateria = m.dataset.mencion || '';
+            if (mencion === 'TODAS' || !mencionesMateria || mencionesMateria.includes(mencion)) {
+                m.style.display = 'block';
+            } else {
+                m.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
+
